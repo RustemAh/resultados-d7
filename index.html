@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Resultados — Distrito 7 (Epicentro/NBC)</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif; background:#fff; color:#111; height:100vh; overflow:hidden; }
+.wrap { max-width:1100px; margin:0 auto; height:100%; display:flex; flex-direction:column; }
+
+/* Sticky */
+.sticky-top{ position:sticky; top:0; background:#fff; z-index:100; box-shadow:0 2px 4px rgba(0,0,0,0.05); }
+.scroll-zone{ flex:1; overflow-y:auto; padding-bottom:40px; }
+
+/* Header */
+.header{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:10px; padding:6px 0 10px; border-bottom:1px solid #eee; }
+.header h1{ margin:0; font-size:22px; font-weight:900; }
+.hl{ background:#FFD400; padding:6px 10px; border-radius:8px; font-weight:900; }
+.meta{ font-size:12px; color:#6b7280; }
+
+/* KPIs */
+.district{ border:1px solid #e5e7eb; border-radius:12px; overflow:hidden; margin-top:8px; }
+.district-top{ background:#005CA9; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+.district-name{ font-size:18px; font-weight:900; }
+.district-communes{ font-size:12px; opacity:.9; }
+
+.kpis{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; padding:12px; background:#f8fafc; border-top:1px solid #e5e7eb; }
+.kpi{ background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:10px 12px; display:flex; align-items:center; gap:10px; }
+.dot{ width:12px; height:12px; border-radius:50%; background:#005CA9; }
+
+/* Filters */
+.filters{ background:#f8fafc; border:1px solid #e5e7eb; border-radius:12px; padding:10px 12px; margin:10px 0; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.filters select,.filters input{ padding:6px 8px; border:1px solid #d1d5db; border-radius:6px; background:#fff; font-size:13px; }
+.btn{ background:#005CA9; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; }
+.btn:hover{ background:#004B8A; }
+.btn-secondary{ background:#6b7280; }
+.btn-secondary:hover{ background:#4b5563; }
+.filters .count{ margin-left:auto; font-size:12px; color:#6b7280; }
+
+/* Lists */
+.listbar{ background:#f3f4f6; border:1px solid #e5e7eb; border-radius:12px; padding:10px 12px; font-weight:900; color:#0f172a; display:flex; gap:10px; align-items:center; margin:14px 0 8px; }
+.listdot{ width:22px; height:22px; border-radius:50%; border:2px solid #e5e7eb; background:#fff; }
+
+/* Grid */
+.grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+@media(max-width:900px){ .grid{ grid-template-columns:1fr; } }
+
+/* Cards */
+.card{ border:1px solid #e5e7eb; border-radius:14px; background:#fff; overflow:hidden; transition:transform .15s; }
+.card:hover{ transform:scale(1.01); }
+.card-hd{ padding:12px; border-bottom:1px solid #f1f5f9; display:flex; gap:12px; align-items:center; }
+.img-wrap{ width:68px; height:68px; border-radius:50%; overflow:hidden; background:#e5e7eb; position:relative; flex-shrink:0; }
+.img-wrap img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+.titlebox{ display:flex; flex-direction:column; gap:4px; }
+.name{ font-size:18px; font-weight:900; }
+.sub{ font-size:12px; color:#475569; }
+.badges{ display:flex; gap:6px; flex-wrap:wrap; }
+.badge{ font-size:12px; padding:4px 8px; border-radius:999px; background:#e5e7eb; font-weight:700; }
+.badge.party{ background:#005CA9; color:#fff; }
+.badge.num{ background:#FFD400; color:#000; font-weight:900; }
+
+.card-bd{ padding:12px; display:flex; flex-direction:column; gap:8px; }
+.rowkv{ display:grid; grid-template-columns:120px 1fr; font-size:14px; gap:8px; }
+.k{ color:#475569; }
+.v{ font-weight:700; }
+
+.footer{ margin:14px 0 4px; font-size:12px; color:#6b7280; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="sticky-top">
+    <div class="header">
+      <h1>Resultados — <span class="hl">Distrito 7</span></h1>
+      <div class="meta" id="ts">—</div>
+    </div>
+
+    <!-- KPIs Distrito -->
+    <section class="district">
+      <div class="district-top">
+        <div>
+          <div class="district-name">Distrito 7</div>
+          <div class="district-communes">
+            Valparaíso, Viña del Mar, Concón, Casablanca, San Antonio, Algarrobo, El Tabo, El Quisco, Cartagena, Santo Domingo, Isla de Pascua, Juan Fernández.
+          </div>
+        </div>
+        <div class="hl">Resultados 2025</div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="dot"></div><div><b>Electores</b><br><span>842.134</span></div></div>
+        <div class="kpi"><div class="dot"></div><div><b>Cupos</b><br><span>8</span></div></div>
+        <div class="kpi"><div class="dot"></div><div><b>Datos</b><br><span>Servel / Epicentro</span></div></div>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <div class="filters">
+      <select id="partyFilter"><option value="">Todos los partidos</option></select>
+      <select id="sexFilter">
+        <option value="">Todos los sexos</option>
+        <option value="Hombre">Hombres</option>
+        <option value="Mujer">Mujeres</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <input type="number" id="minAge" placeholder="Edad mínima" style="width:120px">
+      <input type="number" id="maxAge" placeholder="Edad máxima" style="width:120px">
+      <button class="btn" id="applyFilters">Filtrar</button>
+      <button class="btn btn-secondary" id="resetFilters">Reiniciar</button>
+      <div class="count" id="visibleCount">—</div>
+    </div>
+  </div>
+
+  <div class="scroll-zone">
+    <div id="listsContainer"></div>
+
+    <div class="footer">
+      <div>Desarrollado por El Epicentro Labs</div>
+      <div id="footstamp">—</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- JS RESULTADOS -->
+<script>
+const DATA_URL="https://docs.google.com/spreadsheets/d/1mD4qQ9dnczdJ4lI8p8bd8TrPQICyXZjXcD9RxLePrLo/export?format=csv";
+
+/* UTILIDADES */
+function stamp(){return new Date().toLocaleString("es-CL",{dateStyle:"medium",timeStyle:"short"});}
+function norm(s){return (s||"").replace(/["”“]/g,"").replace(/\s+/g," ").trim();}
+function parseCSV(text){
+  const l=text.split(/\r?\n/).filter(x=>x.trim());
+  const h=l.shift().split(",");
+  return l.map(line=>{
+    const c=line.split(","), o={};
+    h.forEach((hh,i)=>o[hh.trim().toLowerCase()]=c[i]?c[i].trim():"");
+    return o;
+  });
+}
+function isListHeaderRow(r){ return norm(r.candidate||"").toLowerCase().startsWith("lista"); }
+
+function bar(p){
+  return `
+  <div style="background:#e5e7eb;height:8px;border-radius:6px;overflow:hidden;">
+    <div style="height:8px;width:${p}%;background:#005CA9;border-radius:6px;"></div>
+  </div>`;
+}
+
+function cardHTML(r,maxVotes){
+  const v=parseInt(r.votes||0);
+  const pct=maxVotes>0?((v/maxVotes)*100).toFixed(1):0;
+  const electo=r.cupo&&r.cupo.toLowerCase().includes("electo");
+  const img=r.photo?`<img src="${r.photo}" alt="${r.candidate}">`:"";
+
+  return `
+<article class="card" data-party="${norm(r.party)}" data-sex="${norm(r.sex)}" data-age="${r.age}">
+  <div class="card-hd">
+    <div class="img-wrap">${img}</div>
+    <div class="titlebox">
+      <div class="name">${r.candidate}</div>
+      <div class="sub">${r.party||""}</div>
+      <div class="badges">
+        ${r.party?`<span class="badge party">${r.party}</span>`:""}
+        ${electo?`<span class="badge" style="background:#16a34a;color:#fff;">ELECTO</span>`:""}
+        ${r.number?`<span class="badge num">${r.number}</span>`:""}
+      </div>
+    </div>
+  </div>
+  <div class="card-bd">
+    <div class="rowkv"><div class="k">Votos</div><div class="v">${v.toLocaleString("es-CL")}</div></div>
+    <div class="rowkv"><div class="k">Porcentaje</div><div class="v">${pct}%</div></div>
+    ${bar(pct)}
+    <div class="rowkv"><div class="k">Edad</div><div class="v">${r.age||"—"}</div></div>
+    <div class="rowkv"><div class="k">Sexo</div><div class="v">${r.sex||"—"}</div></div>
+    <div class="rowkv"><div class="k">Distrito</div><div class="v">${r.district||"—"}</div></div>
+  </div>
+</article>`;
+}
+
+/* FILTROS */
+function populatePartyFilter(rows){
+  const select=document.getElementById("partyFilter");
+  const set=new Set();
+  rows.forEach(r=>{ if(!isListHeaderRow(r)&&r.party) set.add(norm(r.party)); });
+  [...set].sort().forEach(p=>{
+    const o=document.createElement("option");
+    o.value=p; o.textContent=p;
+    select.appendChild(o);
+  });
+}
+
+function updateVisibleCount(){
+  const total=document.querySelectorAll('.card').length;
+  const visible=[...document.querySelectorAll('.card')].filter(c=>c.style.display!=='none').length;
+  document.getElementById("visibleCount").textContent=`${visible}/${total} visibles`;
+}
+
+function applyFilters(){
+  const pf=norm(document.getElementById("partyFilter").value);
+  const sf=norm(document.getElementById("sexFilter").value);
+  const minA=parseInt(document.getElementById("minAge").value);
+  const maxA=parseInt(document.getElementById("maxAge").value);
+
+  document.querySelectorAll('.card').forEach(c=>{
+    let ok=true;
+    const p=norm(c.dataset.party), s=norm(c.dataset.sex), a=parseInt(c.dataset.age);
+
+    if(pf && p!==pf) ok=false;
+    if(sf && s!==sf) ok=false;
+    if(!isNaN(minA) && (isNaN(a)||a<minA)) ok=false;
+    if(!isNaN(maxA) && (isNaN(a)||a>maxA)) ok=false;
+
+    c.style.display=ok?"":"none";
+  });
+
+  updateVisibleCount();
+}
+
+function attachFilterEvents(){
+  document.getElementById("applyFilters").addEventListener("click",applyFilters);
+  document.getElementById("resetFilters").addEventListener("click",()=>{
+    ["partyFilter","sexFilter","minAge","maxAge"].forEach(id=>document.getElementById(id).value="");
+    applyFilters();
+  });
+  ["partyFilter","sexFilter","minAge","maxAge"].forEach(id=>document.getElementById(id).addEventListener("input",applyFilters));
+}
+
+/* LOAD */
+async function load(){
+  const res=await fetch(DATA_URL+"&t="+Date.now());
+  const csv=await res.text();
+  const rows=parseCSV(csv);
+
+  const candidates=rows.filter(r=>!isListHeaderRow(r));
+  const maxVotes=Math.max(...candidates.map(x=>parseInt(x.votes||0)));
+
+  const box=document.getElementById("listsContainer");
+  box.innerHTML="";
+  let current="";
+
+  rows.forEach(r=>{
+    if(isListHeaderRow(r)){
+      current=norm(r.candidate);
+      box.insertAdjacentHTML("beforeend",`
+        <div class="listbar"><div class="listdot"></div>${current}</div>
+        <div class="grid" data-list="${current}"></div>
+      `);
+    } else {
+      const g=box.querySelector(`[data-list="${current}"]`);
+      if(g) g.insertAdjacentHTML("beforeend",cardHTML(r,maxVotes));
+    }
+  });
+
+  populatePartyFilter(rows);
+  attachFilterEvents();
+  applyFilters();
+
+  document.getElementById("ts").textContent="Actualizado: "+stamp();
+  document.getElementById("footstamp").textContent="Generado: "+stamp();
+}
+
+load();
+</script>
+
+</body>
+</html>
